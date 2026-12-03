@@ -1,0 +1,16 @@
+# Local database data & runtime directories
+mongodb_local/
+mysql_local/
+
+# Temporary browser profile & matplotlib cache
+.chrome_shot_prof/
+.mplcache/
+
+# Python cache & logs
+__pycache__/
+*.py[cod]
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

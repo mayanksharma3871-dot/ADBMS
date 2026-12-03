@@ -1,0 +1,236 @@
+[
+  {
+    "_id": "spec_001",
+    "product_id": 1,
+    "sku": "ELE-LAP-001",
+    "product_name": "NovaBook Pro 14 OLED Ultrabook",
+    "category_name": "Laptops & Tablets",
+    "brand": "NovaTech",
+    "price_inr": 84999,
+    "specs": {
+      "processor": "Intel Core Ultra 7 155H",
+      "ram_gb": 16,
+      "storage": {
+        "type": "NVMe Gen4 SSD",
+        "capacity_gb": 1024
+      },
+      "display": {
+        "size_inches": 14,
+        "resolution": "2880x1800",
+        "panel": "OLED",
+        "refresh_rate_hz": 120
+      },
+      "battery_whr": 72,
+      "weight_kg": 1.28,
+      "ports": [
+        "2x Thunderbolt 4",
+        "HDMI 2.1",
+        "USB-A 3.2",
+        "3.5mm Audio"
+      ],
+      "os": "Windows 11 Home",
+      "warranty_months": 24
+    },
+    "tags": [
+      "ultrabook",
+      "oled",
+      "laptop",
+      "thunderbolt",
+      "lightweight"
+    ],
+    "rating_summary": {
+      "avg_rating": 4.8,
+      "total_reviews": 142,
+      "verified_buyers": 128
+    }
+  },
+  {
+    "_id": "spec_002",
+    "product_id": 2,
+    "sku": "ELE-LAP-002",
+    "product_name": "NovaBook Air 13 M-Series",
+    "category_name": "Laptops & Tablets",
+    "brand": "NovaTech",
+    "price_inr": 69999,
+    "specs": {
+      "processor": "NovaSilicon M3 8-Core",
+      "ram_gb": 16,
+      "storage": {
+        "type": "NVMe SSD",
+        "capacity_gb": 512
+      },
+      "display": {
+        "size_inches": 13.6,
+        "resolution": "2560x1664",
+        "panel": "IPS Liquid",
+        "refresh_rate_hz": 60
+      },
+      "battery_whr": 54,
+      "weight_kg": 1.19,
+      "ports": [
+        "2x USB4",
+        "MagCharge",
+        "3.5mm Audio"
+      ],
+      "fanless_design": true,
+      "warranty_months": 12
+    },
+    "tags": [
+      "laptop",
+      "fanless",
+      "student",
+      "portable",
+      "long-battery"
+    ],
+    "rating_summary": {
+      "avg_rating": 4.7,
+      "total_reviews": 98,
+      "verified_buyers": 90
+    }
+  },
+  {
+    "_id": "spec_003",
+    "product_id": 3,
+    "sku": "ELE-LAP-003",
+    "product_name": "TitanForge X16 Gaming Laptop",
+    "category_name": "Laptops & Tablets",
+    "brand": "TitanForge",
+    "price_inr": 124999,
+    "specs": {
+      "processor": "AMD Ryzen 9 8945HS",
+      "gpu": "NVIDIA GeForce RTX 4070 8GB",
+      "ram_gb": 32,
+      "storage": {
+        "type": "PCIe 4.0 NVMe",
+        "capacity_gb": 1024
+      },
+      "display": {
+        "size_inches": 16,
+        "resolution": "2560x1600",
+        "panel": "Mini-LED",
+        "refresh_rate_hz": 240
+      },
+      "cooling": "Dual Vapor Chamber + Liquid Metal",
+      "weight_kg": 2.35,
+      "warranty_months": 24
+    },
+    "tags": [
+      "gaming",
+      "rtx-4070",
+      "laptop",
+      "240hz",
+      "workstation"
+    ],
+    "rating_summary": {
+      "avg_rating": 4.9,
+      "total_reviews": 64,
+      "verified_buyers": 61
+    }
+  },
+  {
+    "_id": "spec_004",
+    "product_id": 4,
+    "sku": "ELE-LAP-004",
+    "product_name": "SlatePad Pro 11 Tablet",
+    "category_name": "Laptops & Tablets",
+    "brand": "Zenith",
+    "price_inr": 42999,
+    "specs": {
+      "processor": "Snapdragon 8 Gen 3",
+      "ram_gb": 12,
+      "storage": {
+        "type": "UFS 4.0",
+        "capacity_gb": 256
+      },
+      "display": {
+        "size_inches": 11.2,
+        "resolution": "2880x1800",
+        "panel": "LTPO LCD",
+        "refresh_rate_hz": 144
+      },
+      "stylus_support": true,
+      "battery_mah": 8800,
+      "warranty_months": 12
+    },
+    "tags": [
+      "tablet",
+      "stylus",
+      "note-taking",
+      "portable"
+    ],
+    "rating_summary": {
+      "avg_rating": 4.6,
+      "total_reviews": 77,
+      "verified_buyers": 70
+    }
+  },
+  {
+    "_id": "spec_005",
+    "product_id": 5,
+    "sku": "ELE-AUD-005",
+    "product_name": "Apex ANC Studio Headphones",
+    "category_name": "Audio & Wearables",
+    "brand": "ApexSound",
+    "price_inr": 14999,
+    "specs": {
+      "driver_size_mm": 40,
+      "anc_db": 48,
+      "bluetooth_version": "5.4",
+      "codecs": [
+        "LDAC",
+        "AAC",
+        "SBC",
+        "aptX Adaptive"
+      ],
+      "battery_life_hours": 60,
+      "multipoint_pairing": true,
+      "weight_grams": 254,
+      "warranty_months": 18
+    },
+    "tags": [
+      "wireless",
+      "noise-cancelling",
+      "headphones",
+      "bluetooth",
+      "ldac"
+    ],
+    "rating_summary": {
+      "avg_rating": 4.7,
+      "total_reviews": 216,
+      "verified_buyers": 195
+    }
+  },
+  {
+    "_id": "spec_006",
+    "product_id": 6,
+    "sku": "ELE-AUD-006",
+    "product_name": "Apex Buds Pro 3 TWS Earbuds",
+    "category_name": "Audio & Wearables",
+    "brand": "ApexSound",
+    "price_inr": 6999,
+    "specs": {
+      "driver_type": "11mm Dynamic + Planar Tweeter",
+      "anc_db": 45,
+      "bluetooth_version": "5.4",
+      "water_resistance_ip": "IP55",
+      "battery_life_hours": 38,
+      "wireless_charging": true,
+      "codecs": [
+        "LDAC",
+        "AAC"
+      ]
+    },
+    "tags": [
+      "wireless",
+      "earbuds",
+      "noise-cancelling",
+      "bluetooth",
+      "tws"
+    ],
+    "rating_summary": {
+      "avg_rating": 4.5,
+      "total_reviews": 310,
+      "verified_buyers": 280
+    }
+  }
+]

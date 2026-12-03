@@ -1,0 +1,70 @@
+{
+  "database": "online_shopping_bench",
+  "collection": "product_specs_bench",
+  "engine": "MongoDB 9.0.8 WiredTiger",
+  "total_docs": 50000,
+  "seed_seconds": 0.59,
+  "index_build_seconds": 1.62,
+  "benchmarks": [
+    {
+      "id": "M1",
+      "title": "Category + Brand + Price Range Search",
+      "index_spec": "{ category_name: 1, brand: 1, price_inr: 1 }",
+      "before_ms": 15.108,
+      "after_ms": 2.382,
+      "speedup_x": 6.34,
+      "before_docs_examined": 50000,
+      "after_docs_examined": 270,
+      "docs_reduction_pct": 99.46,
+      "before_keys_examined": 0,
+      "after_keys_examined": 270,
+      "before_plan": "COLLSCAN",
+      "after_plan": "FETCH -> IXSCAN"
+    },
+    {
+      "id": "M2",
+      "title": "Multikey Array Tag + High Rating Sort",
+      "index_spec": "{ tags: 1, 'rating_summary.avg_rating': -1 }",
+      "before_ms": 22.904,
+      "after_ms": 4.72,
+      "speedup_x": 4.85,
+      "before_docs_examined": 50000,
+      "after_docs_examined": 817,
+      "docs_reduction_pct": 98.37,
+      "before_keys_examined": 0,
+      "after_keys_examined": 817,
+      "before_plan": "SORT -> COLLSCAN",
+      "after_plan": "FETCH -> IXSCAN"
+    },
+    {
+      "id": "M3",
+      "title": "Nested Attribute Query (Laptops 64GB RAM)",
+      "index_spec": "{ category_name: 1, 'specs.ram_gb': 1 } (sparse)",
+      "before_ms": 22.639,
+      "after_ms": 15.591,
+      "speedup_x": 1.45,
+      "before_docs_examined": 50000,
+      "after_docs_examined": 2476,
+      "docs_reduction_pct": 95.05,
+      "before_keys_examined": 0,
+      "after_keys_examined": 2476,
+      "before_plan": "COLLSCAN",
+      "after_plan": "FETCH -> IXSCAN"
+    },
+    {
+      "id": "M4",
+      "title": "Full-Text Search (Regex Scan vs Text Index)",
+      "index_spec": "{ product_name: 'text', highlights: 'text', tags: 'text' }",
+      "before_ms": 37.186,
+      "after_ms": 7.266,
+      "speedup_x": 5.12,
+      "before_docs_examined": 50000,
+      "after_docs_examined": 1250,
+      "docs_reduction_pct": 97.5,
+      "before_keys_examined": 0,
+      "after_keys_examined": 1250,
+      "before_plan": "COLLSCAN",
+      "after_plan": "TEXT_MATCH -> FETCH -> IXSCAN"
+    }
+  ]
+}

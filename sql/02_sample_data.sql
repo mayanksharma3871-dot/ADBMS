@@ -1,0 +1,222 @@
+-- ============================================================================
+-- CartNova: Online Shopping Management System (ADBMS Capstone Project)
+-- File: 02_sample_data.sql
+-- Purpose: Populate all 8 relational tables with realistic domain records
+--          (10 Categories, 8 Suppliers, 15 Customers, 30 Products, 30 Inventory,
+--           24 Orders spanning Jan–Nov 2026, 43 Order Details, 24 Payments)
+-- ============================================================================
+
+USE online_shopping_db;
+
+-- 1. CATEGORY (5 root categories + 5 subcategories)
+INSERT INTO CATEGORY (category_id, category_name, parent_category_id, description, tax_rate_pct) VALUES
+(1, 'Electronics', NULL, 'Consumer electronics, computing, and personal tech', 18.00),
+(2, 'Fashion & Apparel', NULL, 'Clothing, footwear, and lifestyle accessories', 12.00),
+(3, 'Home & Kitchen', NULL, 'Smart appliances, cookware, and home essentials', 18.00),
+(4, 'Books & Stationery', NULL, 'Technical books, literature, and office supplies', 5.00),
+(5, 'Sports & Fitness', NULL, 'Workout gear, smart fitness trackers, and outdoor equipment', 12.00),
+(6, 'Laptops & Tablets', 1, 'Ultrabooks, gaming laptops, and productivity tablets', 18.00),
+(7, 'Audio & Wearables', 1, 'ANC headphones, earbuds, and smartwatches', 18.00),
+(8, 'Smartphones', 1, '5G smartphones and mobile accessories', 18.00),
+(9, 'Men & Women Footwear', 2, 'Running shoes, sneakers, and formal footwear', 12.00),
+(10, 'Kitchen Appliances', 3, 'Espresso machines, air fryers, and smart blenders', 18.00);
+
+-- 2. SUPPLIER
+INSERT INTO SUPPLIER (supplier_id, supplier_name, contact_person, email, phone, city, country, rating) VALUES
+(1, 'NovaTech Distribution Pvt Ltd', 'Rohan Kulkarni', 'supply@novatech.in', '+91-9845011223', 'Bengaluru', 'India', 4.85),
+(2, 'Apex Sound & Acoustics', 'Meera Nair', 'orders@apexsound.in', '+91-9820122334', 'Mumbai', 'India', 4.75),
+(3, 'Vastra Loom & Stitch', 'Kabir Malhotra', 'b2b@vastraloom.in', '+91-9811033445', 'Delhi', 'India', 4.60),
+(4, 'StrideCraft Footwear Co', 'Ananya Rao', 'vendor@stridecraft.in', '+91-9840044556', 'Chennai', 'India', 4.70),
+(5, 'HomeEase Appliances India', 'Vikram Deshmukh', 'trade@homeease.in', '+91-9822055667', 'Pune', 'India', 4.55),
+(6, 'Lexicon Press & Media', 'Suhani Bose', 'dispatch@lexiconpress.in', '+91-9830066778', 'Kolkata', 'India', 4.90),
+(7, 'PulseGear Fitness Corp', 'Arjun Reddy', 'sales@pulsegear.in', '+91-9849077889', 'Hyderabad', 'India', 4.65),
+(8, 'Zenith Mobile Logistics', 'Priya Menon', 'fulfill@zenithmobile.in', '+91-9895088990', 'Kochi', 'India', 4.80);
+
+-- 3. CUSTOMER
+INSERT INTO CUSTOMER (customer_id, full_name, email, phone, city, state, shipping_address, loyalty_tier, reward_points, registered_at) VALUES
+(1,  'Aarav Sharma',     'aarav.sharma@example.com',    '+91-9001122001', 'Bengaluru', 'Karnataka',    '14 Indiranagar 100ft Rd',     'Platinum', 2450, '2025-04-12'),
+(2,  'Diya Verma',       'diya.verma@example.com',      '+91-9001122002', 'Mumbai',    'Maharashtra',  '702 Sea Breeze, Bandra West', 'Gold',     1320, '2025-06-18'),
+(3,  'Ishaan Patel',     'ishaan.patel@example.com',    '+91-9001122003', 'Ahmedabad', 'Gujarat',      '22 Navrangpura Heights',      'Gold',     1180, '2025-07-09'),
+(4,  'Sneha Iyer',       'sneha.iyer@example.com',      '+91-9001122004', 'Chennai',   'Tamil Nadu',   '88 Adyar Crescent Ave',       'Platinum', 2890, '2025-02-25'),
+(5,  'Rohan Gupta',      'rohan.gupta@example.com',     '+91-9001122005', 'Delhi',     'Delhi',        'B-45 Greater Kailash I',      'Silver',    640, '2025-09-14'),
+(6,  'Kavya Nair',       'kavya.nair@example.com',      '+91-9001122006', 'Kochi',     'Kerala',       '19 Marine Drive Enclave',     'Gold',     1510, '2025-05-03'),
+(7,  'Siddharth Joshi',  'siddharth.joshi@example.com', '+91-9001122007', 'Pune',      'Maharashtra',  '310 Koregaon Park Lane 6',    'Silver',    590, '2025-10-21'),
+(8,  'Anjali Deshpande', 'anjali.d@example.com',        '+91-9001122008', 'Hyderabad', 'Telangana',    '11 Jubilee Hills Rd 36',      'Bronze',    220, '2025-12-01'),
+(9,  'Karan Singhania',  'karan.s@example.com',         '+91-9001122009', 'Jaipur',    'Rajasthan',    '52 C-Scheme Residency',       'Silver',    780, '2026-01-11'),
+(10, 'Neha Kulkarni',    'neha.k@example.com',          '+91-9001122010', 'Bengaluru', 'Karnataka',    '409 Koramangala 4th Block',   'Gold',     1640, '2025-08-19'),
+(11, 'Varun Chatterjee', 'varun.c@example.com',         '+91-9001122011', 'Kolkata',   'West Bengal',  '76 Salt Lake Sector V',       'Bronze',    180, '2026-02-14'),
+(12, 'Pooja Krishnan',   'pooja.k@example.com',         '+91-9001122012', 'Bengaluru', 'Karnataka',    '27 HSR Layout Sector 2',      'Platinum', 3100, '2025-01-20'),
+(13, 'Aditya Mehta',     'aditya.m@example.com',        '+91-9001122013', 'Mumbai',    'Maharashtra',  '910 Powai Lake View',         'Silver',    810, '2025-11-08'),
+(14, 'Riya Kapoor',      'riya.kapoor@example.com',     '+91-9001122014', 'Delhi',     'Delhi',        '103 Vasant Vihar Block C',    'Gold',     1430, '2025-06-30'),
+(15, 'Nikhil Bansal',    'nikhil.b@example.com',        '+91-9001122015', 'Pune',      'Maharashtra',  '55 Baner High Street',        'Bronze',    140, '2026-03-05');
+
+-- 4. PRODUCT (30 products mapped 1-to-1 with MongoDB product_specs via mongo_spec_id)
+INSERT INTO PRODUCT (product_id, sku, product_name, category_id, supplier_id, brand, unit_price, cost_price, discount_pct, mongo_spec_id) VALUES
+(1,  'ELE-LAP-001', 'NovaBook Pro 14 OLED Ultrabook',       6, 1, 'NovaTech',    84999.00, 67500.00, 8.00,  'spec_001'),
+(2,  'ELE-LAP-002', 'NovaBook Air 13 M-Series',             6, 1, 'NovaTech',    69999.00, 56000.00, 5.00,  'spec_002'),
+(3,  'ELE-LAP-003', 'TitanForge X16 Gaming Laptop',         6, 1, 'TitanForge', 124999.00, 98000.00, 10.00, 'spec_003'),
+(4,  'ELE-LAP-004', 'SlatePad Pro 11 Tablet',               6, 8, 'Zenith',      42999.00, 33500.00, 6.00,  'spec_004'),
+(5,  'ELE-AUD-005', 'Apex ANC Studio Headphones',           7, 2, 'ApexSound',   14999.00, 9800.00,  12.00, 'spec_005'),
+(6,  'ELE-AUD-006', 'Apex Buds Pro 3 TWS Earbuds',          7, 2, 'ApexSound',    6999.00, 4200.00,  10.00, 'spec_006'),
+(7,  'ELE-AUD-007', 'PulseWatch AMOLED SmartWatch',         7, 7, 'PulseGear',   11999.00, 7600.00,  15.00, 'spec_007'),
+(8,  'ELE-AUD-008', 'SoundBar 360 Dolby Home Speaker',      7, 2, 'ApexSound',   18999.00, 13200.00, 5.00,  'spec_008'),
+(9,  'ELE-MOB-009', 'Zenith X5 Pro 5G Smartphone',          8, 8, 'Zenith',      54999.00, 43000.00, 7.00,  'spec_009'),
+(10, 'ELE-MOB-010', 'Zenith Lite 5G 128GB',                 8, 8, 'Zenith',      24999.00, 19200.00, 8.00,  'spec_010'),
+(11, 'ELE-MOB-011', 'NovaCharge 65W GaN Fast Charger',      8, 1, 'NovaTech',     2499.00, 1350.00,  10.00, 'spec_011'),
+(12, 'FSH-APP-012', 'Vastra Linen Mandarin Collar Shirt',   2, 3, 'VastraLoom',   2199.00, 1150.00,  15.00, 'spec_012'),
+(13, 'FSH-APP-013', 'Vastra Merino Wool Crew Sweater',      2, 3, 'VastraLoom',   3499.00, 1900.00,  10.00, 'spec_013'),
+(14, 'FSH-APP-014', 'UrbanDenim Selvedge Tapered Jeans',    2, 3, 'UrbanDenim',   2999.00, 1550.00,  5.00,  'spec_014'),
+(15, 'FSH-FTW-015', 'StrideCraft AeroRun Marathon Shoes',   9, 4, 'StrideCraft',  5999.00, 3400.00,  12.00, 'spec_015'),
+(16, 'FSH-FTW-016', 'StrideCraft Classic Court Sneakers',   9, 4, 'StrideCraft',  3999.00, 2200.00,  8.00,  'spec_016'),
+(17, 'FSH-FTW-017', 'LeatherCraft Chelsea Formal Boots',    9, 4, 'StrideCraft',  6499.00, 3800.00,  10.00, 'spec_017'),
+(18, 'HOM-KIT-018', 'HomeEase Barista Espresso Machine',   10, 5, 'HomeEase',    22999.00, 15800.00, 10.00, 'spec_018'),
+(19, 'HOM-KIT-019', 'HomeEase Digital Air Fryer 6.5L',     10, 5, 'HomeEase',     7499.00, 4600.00,  15.00, 'spec_019'),
+(20, 'HOM-KIT-020', 'HomeEase NutriBlend 1200W Mixer',     10, 5, 'HomeEase',     5499.00, 3300.00,  5.00,  'spec_020'),
+(21, 'HOM-APP-021', 'PureAir HEPA-13 Smart Purifier',       3, 5, 'HomeEase',    12999.00, 8400.00,  12.00, 'spec_021'),
+(22, 'HOM-APP-022', 'RoboSweep LiDAR Robot Vacuum',         3, 5, 'HomeEase',    27999.00, 19500.00, 10.00, 'spec_022'),
+(23, 'BOK-TEC-023', 'Designing Data-Intensive Systems',     4, 6, 'Lexicon',      1499.00, 820.00,   5.00,  'spec_023'),
+(24, 'BOK-TEC-024', 'Database Internals Deep Dive',         4, 6, 'Lexicon',      1399.00, 760.00,   0.00,  'spec_024'),
+(25, 'BOK-STA-025', 'Archival Dotted Hardcover Journal',    4, 6, 'Lexicon',       699.00, 320.00,   10.00, 'spec_025'),
+(26, 'SPT-FIT-026', 'PulseGear Adjustable Dumbbell 24kg',   5, 7, 'PulseGear',    8999.00, 5600.00,  8.00,  'spec_026'),
+(27, 'SPT-FIT-027', 'PulseGear Pro Grip TPE Yoga Mat',      5, 7, 'PulseGear',    1799.00, 850.00,   15.00, 'spec_027'),
+(28, 'SPT-FIT-028', 'PulseGear Carbon Badminton Racket',    5, 7, 'PulseGear',    4299.00, 2400.00,  10.00, 'spec_028'),
+(29, 'ELE-LAP-029', 'NovaDock 11-in-1 Thunderbolt Hub',     6, 1, 'NovaTech',     6499.00, 3900.00,  5.00,  'spec_029'),
+(30, 'ELE-AUD-030', 'Apex Studio Condenser USB Mic',        7, 2, 'ApexSound',    5299.00, 3100.00,  10.00, 'spec_030');
+
+-- 5. INVENTORY (Seed initial stock before historical orders; triggers deduct sold qty)
+INSERT INTO INVENTORY (product_id, warehouse_code, qty_on_hand, qty_reserved, reorder_level, last_restocked_at) VALUES
+(1,  'WH-BLR-01', 35, 2, 12, '2026-10-15'),
+(2,  'WH-BLR-01', 42, 1, 15, '2026-10-20'),
+(3,  'WH-BLR-01', 12, 1, 10, '2026-10-05'),
+(4,  'WH-MUM-02', 48, 2, 12, '2026-11-01'),
+(5,  'WH-MUM-02', 65, 3, 15, '2026-10-28'),
+(6,  'WH-MUM-02', 90, 4, 20, '2026-11-05'),
+(7,  'WH-HYD-03', 55, 2, 15, '2026-11-02'),
+(8,  'WH-MUM-02', 18, 0, 12, '2026-09-28'),
+(9,  'WH-BLR-01', 44, 3, 15, '2026-11-10'),
+(10, 'WH-BLR-01', 75, 2, 20, '2026-11-11'),
+(11, 'WH-BLR-01', 120, 5, 25, '2026-11-12'),
+(12, 'WH-DEL-04', 85, 2, 20, '2026-10-18'),
+(13, 'WH-DEL-04', 60, 1, 15, '2026-10-22'),
+(14, 'WH-DEL-04', 70, 2, 18, '2026-10-25'),
+(15, 'WH-CHN-05', 20, 2, 15, '2026-10-10'),
+(16, 'WH-CHN-05', 64, 1, 18, '2026-11-04'),
+(17, 'WH-CHN-05', 30, 0, 10, '2026-10-14'),
+(18, 'WH-PUN-06', 14, 1, 12, '2026-09-30'),
+(19, 'WH-PUN-06', 58, 2, 15, '2026-11-03'),
+(20, 'WH-PUN-06', 45, 1, 12, '2026-10-27'),
+(21, 'WH-PUN-06', 25, 1, 12, '2026-10-19'),
+(22, 'WH-PUN-06', 19, 0, 10, '2026-10-12'),
+(23, 'WH-KOL-07', 110, 3, 25, '2026-11-08'),
+(24, 'WH-KOL-07', 95, 2, 20, '2026-11-09'),
+(25, 'WH-KOL-07', 140, 4, 30, '2026-11-15'),
+(26, 'WH-HYD-03', 11, 1, 10, '2026-10-08'),
+(27, 'WH-HYD-03', 80, 2, 20, '2026-11-06'),
+(28, 'WH-HYD-03', 50, 1, 15, '2026-10-29'),
+(29, 'WH-BLR-01', 62, 2, 15, '2026-11-01'),
+(30, 'WH-MUM-02', 40, 1, 12, '2026-10-21');
+
+-- 6. ORDERS (24 orders across Jan–Nov 2026)
+INSERT INTO ORDERS (order_id, order_number, customer_id, order_date, order_status, shipping_city, subtotal_amount, tax_amount, shipping_fee, total_amount) VALUES
+(1,  'ORD-202601-0001', 1,  '2026-01-12 11:20:00', 'Delivered', 'Bengaluru',  78199.08, 14075.83, 0.00,  92274.91),
+(2,  'ORD-202601-0002', 2,  '2026-01-24 16:45:00', 'Delivered', 'Mumbai',     18478.24,  3009.34, 0.00,  21487.58),
+(3,  'ORD-202602-0003', 4,  '2026-02-07 10:15:00', 'Delivered', 'Chennai',    57515.46, 10352.78, 0.00,  67868.24),
+(4,  'ORD-202602-0004', 5,  '2026-02-19 19:05:00', 'Delivered', 'Delhi',       9436.40,  1132.37, 0.00,  10568.77),
+(5,  'ORD-202603-0005', 3,  '2026-03-05 14:30:00', 'Delivered', 'Ahmedabad', 112499.10, 20249.84, 0.00, 132748.94),
+(6,  'ORD-202603-0006', 6,  '2026-03-22 09:50:00', 'Delivered', 'Kochi',      20699.10,  3725.84, 0.00,  24424.94),
+(7,  'ORD-202604-0007', 7,  '2026-04-08 13:10:00', 'Delivered', 'Pune',       12748.30,  2294.69, 0.00,  15042.99),
+(8,  'ORD-202604-0008', 10, '2026-04-21 17:40:00', 'Delivered', 'Bengaluru',  66499.05, 11969.83, 0.00,  78468.88),
+(9,  'ORD-202605-0009', 12, '2026-05-04 12:00:00', 'Delivered', 'Bengaluru',  43267.16,  7417.84, 0.00,  50685.00),
+(10, 'ORD-202605-0010', 8,  '2026-05-18 20:15:00', 'Delivered', 'Hyderabad',   9808.23,  1176.99, 0.00,  10985.22),
+(11, 'ORD-202606-0011', 14, '2026-06-09 15:25:00', 'Delivered', 'Delhi',      18627.37,  2847.24, 0.00,  21474.61),
+(12, 'ORD-202606-0012', 11, '2026-06-27 18:10:00', 'Delivered', 'Kolkata',     3452.15,   172.61, 0.00,   3624.76),
+(13, 'ORD-202607-0013', 1,  '2026-07-11 11:35:00', 'Delivered', 'Bengaluru',  31373.15,  5647.17, 0.00,  37020.32),
+(14, 'ORD-202607-0014', 9,  '2026-07-23 16:05:00', 'Delivered', 'Jaipur',     11439.12,  2059.04, 0.00,  13498.16),
+(15, 'ORD-202608-0015', 13, '2026-08-06 10:45:00', 'Delivered', 'Mumbai',     27497.28,  4949.51, 0.00,  32446.79),
+(16, 'ORD-202608-0016', 4,  '2026-08-19 14:55:00', 'Delivered', 'Chennai',    15766.47,  1891.98, 0.00,  17658.45),
+(17, 'ORD-202609-0017', 6,  '2026-09-03 19:30:00', 'Delivered', 'Kochi',      51149.07,  9206.83, 0.00,  60355.90),
+(18, 'ORD-202609-0018', 12, '2026-09-17 09:20:00', 'Delivered', 'Bengaluru', 116997.30, 21059.51, 0.00, 138056.81),
+(19, 'ORD-202610-0019', 2,  '2026-10-05 13:45:00', 'Delivered', 'Mumbai',     25199.10,  4535.84, 0.00,  29734.94),
+(20, 'ORD-202610-0020', 10, '2026-10-19 21:10:00', 'Delivered', 'Bengaluru',  13052.30,  2257.67, 0.00,  15309.97),
+(21, 'ORD-202610-0021', 15, '2026-10-28 17:20:00', 'Cancelled', 'Pune',        6299.10,  1133.84, 0.00,   7432.94),
+(22, 'ORD-202611-0022', 1,  '2026-11-06 11:05:00', 'Delivered', 'Bengaluru',  84373.13, 15187.16, 0.00,  99560.29),
+(23, 'ORD-202611-0023', 4,  '2026-11-18 15:40:00', 'Shipped',   'Chennai',    17275.44,  1873.69, 0.00,  19149.13),
+(24, 'ORD-202611-0024', 14, '2026-11-26 12:15:00', 'Confirmed', 'Delhi',      38748.15,  6974.67, 0.00,  45722.82);
+
+-- 7. ORDER_DETAILS (43 line items; triggers automatically validate & deduct INVENTORY.qty_on_hand)
+INSERT INTO ORDER_DETAILS (order_id, product_id, quantity, unit_price, discount_amount, line_total) VALUES
+(1,  1,  1, 84999.00,  6799.92, 78199.08),
+(2,  5,  1, 14999.00,  1799.88, 13199.12),
+(2,  15, 1,  5999.00,   719.88,  5279.12),
+(3,  4,  1, 42999.00,  2579.94, 40419.06),
+(3,  6,  2,  6999.00,  1399.80, 12598.20),
+(3,  11, 2,  2499.00,   499.80,  4498.20),
+(4,  12, 2,  2199.00,   659.70,  3738.30),
+(4,  14, 2,  2999.00,   299.90,  5698.10),
+(5,  3,  1,124999.00, 12499.90,112499.10),
+(6,  18, 1, 22999.00,  2299.90, 20699.10),
+(7,  19, 2,  7499.00,  2249.70, 12748.30),
+(8,  2,  1, 69999.00,  3499.95, 66499.05),
+(9,  4,  1, 42999.00,  2579.94, 40419.06),
+(9,  23, 2,  1499.00,   149.90,  2848.10),
+(10, 26, 1,  8999.00,   719.92,  8279.08),
+(10, 27, 1,  1799.00,   269.85,  1529.15),
+(11, 7,  1, 11999.00,  1799.85, 10199.15),
+(11, 15, 1,  5999.00,   719.88,  5279.12),
+(11, 13, 1,  3499.00,   349.90,  3149.10),
+(12, 23, 1,  1499.00,    74.95,  1424.05),
+(12, 24, 1,  1399.00,     0.00,  1399.00),
+(12, 25, 1,   699.00,    69.90,   629.10),
+(13, 22, 1, 27999.00,  2799.90, 25199.10),
+(13, 29, 1,  6499.00,   324.95,  6174.05),
+(14, 21, 1, 12999.00,  1559.88, 11439.12),
+(15, 10, 1, 24999.00,  1999.92, 22999.08),
+(15, 11, 2,  2499.00,   499.80,  4498.20),
+(16, 15, 2,  5999.00,  1439.76, 10558.24),
+(16, 16, 1,  3999.00,   319.92,  3679.08),
+(16, 27, 1,  1799.00,   269.85,  1529.15),
+(17, 9,  1, 54999.00,  3849.93, 51149.07),
+(18, 3,  1,124999.00, 12499.90,112499.10),
+(18, 11, 2,  2499.00,   499.80,  4498.20),
+(19, 22, 1, 27999.00,  2799.90, 25199.10),
+(20, 6,  1,  6999.00,   699.90,  6299.10),
+(20, 20, 1,  5499.00,   274.95,  5224.05),
+(20, 27, 1,  1799.00,   269.85,  1529.15),
+(21, 6,  1,  6999.00,   699.90,  6299.10),
+(22, 1,  1, 84999.00,  6799.92, 78199.08),
+(22, 29, 1,  6499.00,   324.95,  6174.05),
+(23, 15, 2,  5999.00,  1439.76, 10558.24),
+(23, 28, 1,  4299.00,   429.90,  3869.10),
+(23, 23, 2,  1499.00,   149.90,  2848.10),
+(24, 18, 1, 22999.00,  2299.90, 20699.10),
+(24, 8,  1, 18999.00,   949.95, 18049.05);
+
+-- 8. PAYMENT
+INSERT INTO PAYMENT (order_id, payment_date, payment_method, payment_status, transaction_ref, amount_paid) VALUES
+(1,  '2026-01-12 11:21:05', 'Credit Card', 'Success',  'TXN-CN-26011201',  92274.91),
+(2,  '2026-01-24 16:46:10', 'UPI',         'Success',  'TXN-CN-26012402',  21487.58),
+(3,  '2026-02-07 10:16:02', 'Net Banking', 'Success',  'TXN-CN-26020703',  67868.24),
+(4,  '2026-02-19 19:06:15', 'Debit Card',  'Success',  'TXN-CN-26021904',  10568.77),
+(5,  '2026-03-05 14:31:20', 'Credit Card', 'Success',  'TXN-CN-26030505', 132748.94),
+(6,  '2026-03-22 09:51:44', 'UPI',         'Success',  'TXN-CN-26032206',  24424.94),
+(7,  '2026-04-08 13:11:18', 'Wallet',      'Success',  'TXN-CN-26040807',  15042.99),
+(8,  '2026-04-21 17:41:09', 'Credit Card', 'Success',  'TXN-CN-26042108',  78468.88),
+(9,  '2026-05-04 12:01:30', 'UPI',         'Success',  'TXN-CN-26050409',  50685.00),
+(10, '2026-05-18 20:16:12', 'COD',         'Success',  'TXN-CN-26051810',  10985.22),
+(11, '2026-06-09 15:26:08', 'Credit Card', 'Success',  'TXN-CN-26060911',  21474.61),
+(12, '2026-06-27 18:11:05', 'UPI',         'Success',  'TXN-CN-26062712',   3624.76),
+(13, '2026-07-11 11:36:19', 'Debit Card',  'Success',  'TXN-CN-26071113',  37020.32),
+(14, '2026-07-23 16:06:33', 'UPI',         'Success',  'TXN-CN-26072314',  13498.16),
+(15, '2026-08-06 10:46:40', 'Net Banking', 'Success',  'TXN-CN-26080615',  32446.79),
+(16, '2026-08-19 14:56:14', 'UPI',         'Success',  'TXN-CN-26081916',  17658.45),
+(17, '2026-09-03 19:31:55', 'Credit Card', 'Success',  'TXN-CN-26090317',  60355.90),
+(18, '2026-09-17 09:21:11', 'Credit Card', 'Success',  'TXN-CN-26091718', 138056.81),
+(19, '2026-10-05 13:46:25', 'UPI',         'Success',  'TXN-CN-26100519',  29734.94),
+(20, '2026-10-19 21:11:02', 'Wallet',      'Success',  'TXN-CN-26101920',  15309.97),
+(21, '2026-10-28 17:21:08', 'UPI',         'Refunded', 'TXN-CN-26102821',   7432.94),
+(22, '2026-11-06 11:06:17', 'Credit Card', 'Success',  'TXN-CN-26110622',  99560.29),
+(23, '2026-11-18 15:41:29', 'UPI',         'Success',  'TXN-CN-26111823',  19149.13),
+(24, '2026-11-26 12:16:04', 'Debit Card',  'Success',  'TXN-CN-26112624',  45722.82);
+
+-- Restore stock for cancelled order 21 (demonstrating consistency with cancelled status)
+UPDATE INVENTORY SET qty_on_hand = qty_on_hand + 1 WHERE product_id = 6;
